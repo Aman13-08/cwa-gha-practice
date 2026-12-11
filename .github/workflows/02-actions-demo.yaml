@@ -2,8 +2,7 @@ name: 02 - CWA Flask CI Workflow
 
 on:
   push:
-    paths:
-      - '03-Actions/**'
+
 
 jobs:
   flask-ci-job-2:
