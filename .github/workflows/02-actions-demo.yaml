@@ -23,8 +23,8 @@ jobs:
         with:
           context: .
           push: true
-          tags: amantiwari07/cwa-flask-app:v1.0.1
-
+          tags: ${{ secrets.DOCKER_USERNAME }}/cwa-flask-app:v1.0.1
+          
       - name: Run Container
         run: docker run -d -p 5000:5000 --name cwa-flask-container cwa-flask-app:v1.0.1
 
