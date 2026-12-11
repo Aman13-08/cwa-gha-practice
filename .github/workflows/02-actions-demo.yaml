@@ -21,7 +21,8 @@ jobs:
       - name: Build and Push Docker Image
         uses: docker/build-push-action@v7
         with:
-          context: .
+          context: ./03-Actions
+          file: ./03-Actions/Dockerfile
           push: true
           tags: ${{ secrets.DOCKER_USERNAME }}/cwa-flask-app:v1.0.1
           
