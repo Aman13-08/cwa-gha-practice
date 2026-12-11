@@ -3,7 +3,6 @@ name: 02 - CWA Flask CI Workflow
 on:
   push:
 
-
 jobs:
   flask-ci-job-2:
     runs-on: ubuntu-latest
@@ -24,10 +23,13 @@ jobs:
           context: ./03-Actions
           file: ./03-Actions/Dockerfile
           push: true
-          tags: ${{ secrets.DOCKER_USERNAME }}/cwa-flask-app:v1.0.1
-          
+          tags: ${{ secrets.DOCKERHUB_USERNAME }}/cwa-flask-app:v1.0.1
+
       - name: Run Container
-        run: docker run -d -p 5000:5000 --name cwa-flask-container cwa-flask-app:v1.0.1
+        run: |
+          docker run -d -p 5000:5000 \
+            --name cwa-flask-container \
+            ${{ secrets.DOCKERHUB_USERNAME }}/cwa-flask-app:v1.0.1
 
       - name: Smoke Test
         run: |
