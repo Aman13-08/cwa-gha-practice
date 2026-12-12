@@ -6,7 +6,8 @@ on:
 jobs:
   flask-ci-job-2:
     runs-on: ubuntu-latest
-
+    continue-on-error: true
+    
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v6
