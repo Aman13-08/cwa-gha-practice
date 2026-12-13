@@ -6,9 +6,8 @@ on:
       - main
       - feature/*
     paths:
-      - app/**
-      - .github/workflows/**
       - 05-Functions/project-files/app/**
+      - .github/workflows/**
 
   pull_request:
     branches:
@@ -53,11 +52,11 @@ jobs:
       - name: Build Docker Image
         uses: docker/build-push-action@v7
         with:
-          context: ./05-Functions/project-files
-          file: ./05-Functions/project-files/Dockerfile
+          context: ./05-Functions/project-files/app
+          file: ./05-Functions/project-files/app/Dockerfile
           push: false
-          tags: ${{ env.DOCKER_USERNAME }}/${{ env.APPLICATION_NAME }}:${{ env.IMAGE_TAG }}      
-        
+          tags: ${{ env.DOCKER_USERNAME }}/${{ env.APPLICATION_NAME }}:${{ env.IMAGE_TAG }}
+
       - name: Run Container
         run: |
           docker run -d \
