@@ -41,7 +41,8 @@ jobs:
       - name: Build Docker Image
         uses: docker/build-push-action@v7
         with:
-          context: ./06-Inputs/project-files/Dockerfile
+          context: ./06-Inputs/project-files
+          file: ./06-Inputs/project-files/Dockerfile
           push: false
           load: true
           tags: ${{ env.DOCKER_USERNAME }}/${{ env.APPLICATION_NAME }}:${{ env.IMAGE_TAG }}
