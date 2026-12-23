@@ -9,6 +9,7 @@ jobs:
     runs-on: ubuntu-latest
 
     strategy:
+      fail-fast: false
       matrix:
         python-version:
           - "3.11"
@@ -27,16 +28,22 @@ jobs:
       - name: Display Matrix Information
         run: |
           echo "Runner OS: ${{ runner.os }}"
-          echo "Matrix Python Version: ${{ matrix.python-version }}"
+          echo "Python Version: ${{ matrix.python-version }}"
+
+      - name: Check Repository Structure
+        run: |
+          pwd
+          ls -la
+          find . -name "app.py" -o -name "requirements.txt"
 
       - name: Install Dependencies
-        working-directory: 09-Matrix-Strategy/project-files
         run: |
-          pip install -r requirements.txt
+          python -m pip install -r 09-Matrix-Strategy/project-files/requirements.txt
 
       - name: Execute Application
-        working-directory: 09-Matrix-Strategy/project-files
         run: |
+          cd 09-Matrix-Strategy/project-files
+
           python app.py &
           APP_PID=$!
 
@@ -45,8 +52,8 @@ jobs:
           curl --fail http://127.0.0.1:5000/health
 
           echo "Application executed successfully."
-
           echo "Matrix Python Version: ${{ matrix.python-version }}"
+
           python --version
 
           kill $APP_PID
