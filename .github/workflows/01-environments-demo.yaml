@@ -25,11 +25,13 @@ jobs:
       - name: Build & Push Docker Image
         uses: docker/build-push-action@v7
         with:
-          context: .
+          context: ./10-Environments/project-files
+          file: ./10-Environments/project-files/Dockerfile
           push: true
           tags: |
             ${{ vars.DOCKERHUB_USERNAME }}/cwa-flask-app:${{ github.sha }}
             ${{ vars.DOCKERHUB_USERNAME }}/cwa-flask-app:latest
+
 
   deploy-dev-job:
     name: Deploy to Development
