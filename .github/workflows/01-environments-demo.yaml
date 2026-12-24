@@ -32,7 +32,6 @@ jobs:
             ${{ vars.DOCKERHUB_USERNAME }}/cwa-flask-app:${{ github.sha }}
             ${{ vars.DOCKERHUB_USERNAME }}/cwa-flask-app:latest
 
-
   deploy-dev-job:
     name: Deploy to Development
     if: github.ref_name == 'develop'
